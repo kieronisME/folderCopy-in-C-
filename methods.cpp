@@ -85,7 +85,7 @@ void copyFolder (std::string folderName,std::string destinationFolder){
 
 
     //placeholder 
-    std::string defualtpath = std::filesystem::current_path().string() + "\\";
+    // std::string defualtpath = std::filesystem::current_path().string() + "\\";
 
     int checkDest = mkdir(destinationFolder.c_str());
     int FolderexitanceState = {};
@@ -96,9 +96,6 @@ void copyFolder (std::string folderName,std::string destinationFolder){
     /*
         does it exist already? if so use that file
         does it exist already? if not then mkdir somehow failed end program 
-
-        
-
     */
     if(checkDest != 0){
         std::cout << "\nERROR 01: creation of copy destination file was unsucessful. Checking if folder already exists...\n";
@@ -118,19 +115,8 @@ void copyFolder (std::string folderName,std::string destinationFolder){
     }
 
     // creation of copy dest path
-    std::string copyDestinationFolder = defualtpath + destinationFolder;
+    // std::string copyDestinationFolder = defualtpath + destinationFolder;
     
-
-    // delete any non alphabetical characters in the foldern name string just in case
-    // folderName.erase(std::remove_if(folderName.begin(), folderName.end(), [](char c) {return !isalpha(c);}),folderName.end());
-
-
-
- 
-
-//    std::string dirPath = defualtpath + folderName;
-
-
     if(std::filesystem::exists(folderName)){
         std::cout << "\nCHECK: checking if " << folderName << " has files";
 
@@ -153,13 +139,11 @@ void copyFolder (std::string folderName,std::string destinationFolder){
             }
         }
 
-        // loop though all the files and copy them to destinationFolder
-        // std::cout << "\n\nDEBUG:  " << folderName << " \n";
+
         for(const auto& file : std::filesystem::directory_iterator(folderName)){
             std::string isFile = file.path().string();
-            // std::cout << "\n\nDEBUG:  " << isFile << " \n";
-            // read file 
             std::ifstream source(isFile, std::ios::binary);
+
             if (!source.is_open()){
                 std::cout << "\n\nERROR 04: the source file " << isFile << " could not be opened and read\n";
                 return;
@@ -167,7 +151,7 @@ void copyFolder (std::string folderName,std::string destinationFolder){
             std::cout << "\nSUCSESS 04: "<< isFile <<" has been read" ;
 
             //copy files
-            std::string copyDestinationFile = copyDestinationFolder + "\\" + file.path().filename().string();
+            std::string copyDestinationFile = destinationFolder + "\\" + file.path().filename().string();
             std::ofstream destination(copyDestinationFile, std::ios::binary);
             if (!destination.is_open()){
                 std::cout << "\n\nERROR 05: the destination file " << copyDestinationFile << " could not be opened\n";
@@ -176,7 +160,12 @@ void copyFolder (std::string folderName,std::string destinationFolder){
             destination << source.rdbuf();
             std::cout << "\nSUCSESS 05: "<< isFile <<" has been copied to " << copyDestinationFile;
 
+            source.close();
+            destination.close();
 
+            std::cout << "\n---------------------------------------------------------------------------------------------";
+            std::cout << "\n                                         DONE";
+            std::cout << "\n---------------------------------------------------------------------------------------------\n";
         }
 
 

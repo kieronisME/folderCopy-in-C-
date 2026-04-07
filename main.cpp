@@ -3,10 +3,8 @@
 #include "methods.cpp"
 
 int main(){
-    // createConvoFolder("VoiceLines","subfolder","filename", numberArray,10);
-    // copyFile("start.txt","end.txt");
-    //add \\ instead of \
-    copyFolder("C:\\insert\\insert\\insert\\insert","copyhere");
+    /* add \\ instead of \ */
+    copyFolder("C:\\Users\\Kiero\\Desktop\\yes","C:\\Users\\Kiero\\Desktop\\here");
     return 0;
 }
 
