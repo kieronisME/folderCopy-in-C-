@@ -87,13 +87,6 @@ void copyFolder (std::string folderName,std::string destinationFolder){
     } 
 
 
-
-
-
-
-    //placeholder 
-    // std::string defualtpath = std::filesystem::current_path().string() + "\\";
-
     int checkDest = mkdir(destinationFolder.c_str());
     int FolderexitanceState = {};
     int succsess = 1;
