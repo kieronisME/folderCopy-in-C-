@@ -4,7 +4,7 @@
 
 int main(){
     /* add \\ instead of \ */
-    copyFolder("C:\\Users\\Kiero\\Desktop\\yes","C:\\Users\\Kiero\\Desktop\\here");
+    copyFolder("C:\\Users\\Kiero\\Desktop\\yes","C:ere");
     return 0;
 }
 

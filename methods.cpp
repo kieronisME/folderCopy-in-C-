@@ -77,9 +77,16 @@ void copyFolder (std::string folderName,std::string destinationFolder){
     std::string targertBackslash = "\\";
 
     if (folderName.find(targertBackslash) == std::string::npos){
-        std::cout <<"\n\nERROR 00: function only excepts directory paths such as 'insert\\insert\\insert\\insert.txt'";
+        std::cout <<"\n\nPermater 01 Error: function only excepts directory paths such as 'insert\\insert\\insert\\insert.txt'";
         return;
     } 
+
+    if (destinationFolder.find(targertBackslash) == std::string::npos){
+        std::cout <<"\n\nPermater 02 Error: function only excepts directory paths such as 'insert\\insert\\insert\\insert.txt'";
+        return;
+    } 
+
+
 
 
 
